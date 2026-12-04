@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="David Diner — Senior Software Engineer">
+<title>David Diner — Resume</title>
+<style>
+:root { color-scheme: light; --ink:#111; --muted:#555; --line:#d6d6d6; }
+* { box-sizing:border-box; }
+html { background:#f4f4f4; }
+body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 Georgia, "Times New Roman", serif; }
+main { max-width:900px; margin:40px auto; padding:56px 72px 64px; background:white; }
+header { border-bottom:2px solid #111; padding-bottom:20px; margin-bottom:26px; }
+h1 { font:700 2.5rem/1.05 Arial, sans-serif; letter-spacing:-.04em; margin:0 0 8px; }
+.contact, .eyebrow, .meta { font: .9rem/1.5 Arial, sans-serif; color:var(--muted); }
+.eyebrow { font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#222; margin-top:12px; }
+h2 { font:700 1rem/1.3 Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:30px 0 12px; padding-bottom:7px; border-bottom:1px solid var(--line); }
+h3 { font:700 1.12rem/1.3 Arial,sans-serif; margin:18px 0 2px; }
+.meta { margin:0 0 8px; }
+p { margin:7px 0; }
+ul { padding-left:20px; margin:8px 0 12px; }
+li { margin:0 0 7px; }
+strong { font-weight:700; }
+a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.actions { max-width:900px; margin:20px auto 0; padding:0 72px; font:14px Arial,sans-serif; text-align:right; }
+.actions a { display:inline-block; padding:8px 12px; border:1px solid #777; border-radius:3px; text-decoration:none; margin-left:8px; }
+@media (max-width:700px) {
+  main { margin:0; padding:32px 22px; }
+  .actions { padding:14px 22px; text-align:left; }
+  h1 { font-size:2rem; }
+}
+@media print {
+  @page { size:letter; margin:.58in; }
+  html, body { background:#fff; }
+  main { max-width:none; margin:0; padding:0; }
+  .actions { display:none; }
+  h2 { break-after:avoid; }
+  h3 { break-after:avoid; }
+  li { orphans:2; widows:2; }
+  a { text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<nav class="actions" aria-label="Resume actions">
+<a href="resume.md">Edit Markdown</a>
+<a href="#" onclick="window.print(); return false;">Print / Save PDF</a>
+</nav>
+<main>
+<header>
+<h1>David Diner</h1>
+<div class="contact">New York, NY · <a href="mailto:david.a.diner@gmail.com">david.a.diner@gmail.com</a></div>
+<div class="eyebrow">Senior Software Engineer · Platform Architecture · Distributed Systems · Developer Experience</div>
+</header>
+<p>Senior software engineer with a track record of shaping cross-team technical initiatives, modernizing foundational platform capabilities, and translating complex customer and business needs into durable systems. Experienced across identity and authentication, high-scale data infrastructure, regulated environments, and developer productivity. Known for connecting engineering teams with product and organizational priorities, and driving outcomes through architecture, collaboration, and evidence-based advocacy.</p>
+<h2>Experience</h2>
+<h3>Datadog</h3><p class="meta">Senior Software Engineer · June 2021 – Present · New York, NY</p>
+<ul><li><strong>Modern Authentication Standards — multi-year platform initiative.</strong> Helped shape the architecture and coordinate adoption across multiple engineering teams to replace legacy static credentials with Workload Identity Federation, OAuth, Workload Authorization Grants, and Personal Access Tokens. Deprecated millions of legacy tokens without customer downtime or data loss, spanning the Datadog Agent and CLIs, cloud-provider integrations, and third-party integrations.</li><li><strong>Customer retention.</strong> The authentication modernization addressed critical customer needs and helped prevent several large customers from churning, protecting millions of dollars in annual revenue.</li><li><strong>FedRAMP High compliance.</strong> Partnered with Security, Compliance, and database engineering managers to automate evidence collection and coordinate technical changes required for the audit. This enabled Datadog to meet FedRAMP High requirements and pursue government contracts worth millions of dollars annually.</li><li><strong>Intake audit logging.</strong> Collaborated across Intake, Identity, and Streaming Platform teams on a high-throughput audit logging architecture at the edge of Datadog’s intake services. Used Kafka and Datadog’s Event Platform to reduce raw intake volume to millions of events, giving customers visibility into workload usage and enabling enterprise governance policies.</li><li><strong>AI adoption research.</strong> Designed and conducted a qualitative study interviewing approximately 100 engineers, product managers, and engineering managers about AI use, developer experience, perceived velocity, and quality. Repeated the interviews six months later, analyzed changes and cross-team patterns, and presented findings to director-level leadership. Recommendations adopted included human-feedback requests, automated agentic reviews before human review, and sanctioned AI exploration time.</li><li><strong>Developer productivity.</strong> Advocated for more actionable, timely code review feedback and helped drive a team-wide cultural shift that reduced mean time to review from more than one business day to a few hours.</li><li><strong>Engineering strategy.</strong> Bridge individual contributors and engineering/product management during OKR planning, advocating for engineer priorities and helping ensure team-proposed technical investments are represented in quarterly goals.</li></ul>
+<h3>WeWork</h3><p class="meta">Senior Software Engineer · December 2020 – May 2021</p>
+<ul><li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On Demand and All Access, handling several thousand orders per month.</li><li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility.</li><li>Presented a Price domain design to senior leadership, prompting a working group to apply the recommended model across critical systems.</li><li>Mentored junior engineers through office hours and pair programming, strengthening engineering practices and supporting career progression.</li></ul>
+<p class="meta">Software Engineer · January 2017 – November 2020</p>
+<ul><li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue; also contributed to its UI.</li><li>Coordinated WeWork’s first test suite running against production systems, reducing regression detection time from hours to minutes.</li><li>Led delivery of a standardized-discount sales UI that contributed to a 3% revenue increase; authored technical and product specifications with product leads.</li><li>Built a full-stack locker reservation application selected for investment as a first-class product; contributed to inflation-based member rate adjustments and consolidated enterprise invoicing.</li></ul>
+<h3>New York University Tandon School of Engineering</h3><p class="meta">Ph.D. Candidate · Brooklyn, NY · August 2015 – December 2017</p>
+<ul><li>Authored NSF proposals that secured more than $200,000 for osteoarthritis research and citizen-science projects.</li><li>Implemented a Shannon entropy algorithm in MATLAB to analyze citizen-science data supporting environmental health research on the Gowanus Canal.</li><li>Mentored a FIRST Robotics high school team in foundational engineering concepts.</li></ul>
+<h3>The MathWorks</h3><p class="meta">Application Engineer · Natick, MA · July 2013 – July 2015</p>
+<ul><li>Built a reusable custom date-picker UI component for MATLAB Online and published interfaces connecting ARM Cortex-M boards with MATLAB and Arduino with Simulink.</li><li>Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.</li></ul>
+<h2>Education</h2>
+<ul><li><strong>M.Eng., Electrical and Computer Engineering</strong> — Cornell University, 2013</li>
+<li><strong>B.S., Mechanical Engineering and Computer Science</strong> — Cornell University, 2012</li></ul>
+<h2>Technical Toolkit</h2><p><strong>Languages &amp; frameworks:</strong> Java, Go, Ruby, Rails, JavaScript, React, MATLAB</p><p><strong>Platforms &amp; infrastructure:</strong> Kafka, Kubernetes, Docker, AWS, PostgreSQL, Redis, RabbitMQ</p><p><strong>Observability &amp; quality:</strong> Prometheus, Grafana, CI/CD, JUnit, RSpec, Jest, test-driven development, domain-driven design</p>
+<h2>Patents &amp; Publications</h2><ul><li>D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” <i>Communications and Society</i>, vol. 21, no. 4, pp. 594–611, 2017.</li><li>S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” <i>Frontiers in Ecology</i>, 2018.</li><li>A. Robert, R. Schonfeld, M. Todorvic, D. Diner, S. T. Peng, “Method and system for allocating access to digital media content,” U.S. Patent 8,571,994, 2013.</li></ul>
+</main>
+</body>
+</html>
