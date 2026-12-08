@@ -133,7 +133,7 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
         <div class="hero-meta"><p class="role">Senior Software Engineer</p><div class="contact">New York, NY · <a href="mailto:david.a.diner@gmail.com">david.a.diner@gmail.com</a></div></div>
       </div>
       <p class="intro">Senior Software Engineer operating at Staff-level scope, setting technical direction across teams and modernizing foundational platforms. Experienced in identity, high-scale data infrastructure, regulated environments, and developer productivity.</p>
-      <div class="highlights" aria-label="Selected impact"><div class="highlight"><b>Tens of millions</b><span>New business opportunities supported through compliance work</span></div><div class="highlight"><b>Billions / second</b><span>Intake volume handled at the edge</span></div><div class="highlight"><b>~1M / 30 min</b><span>Audit events aggregated for customer governance</span></div></div>
+      <div class="highlights" aria-label="Selected impact"><div class="highlight"><b>Tens of millions</b><span>New business opportunities supported through compliance work</span></div><div class="highlight"><b>Billions / second</b><span>Intake volume handled at the edge</span></div></div>
     </header>
     <div class="section-list">
 <details class="section" open>
@@ -142,21 +142,21 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 <section class="company"><div class="company-head"><h3>Datadog</h3><span class="meta">New York, NY</span></div>
 <p class="roleline"><strong>Senior Software Engineer</strong> · June 2021 – Present</p>
 <ul>
-<li><strong>Zero standing secrets</strong> (<em>multi-year, department-wide initiative</em>): I identified the risk of long-lived credentials, secured leadership backing, and set cross-team direction for making sensitive material unnecessary for Datadog API access. I drove delivery of Workload Identity Federation, Custom OAuth Clients, and Personal Access Tokens (PATs) and Service Account Tokens (SATs). Self-serve onboarding enabled migration with zero customer downtime and zero data loss; the new methods now authenticate 10% of non-Intake Datadog traffic.
+<li><strong>Zero standing secrets</strong> (<em>multi-year, department-wide initiative</em>): I identified the risk of long-lived credentials, secured leadership backing, and set cross-team direction to make static credentials unnecessary for Datadog API access. I made self-serve onboarding available and completed the migration with zero customer downtime or data loss. Modern authentication credentials now account for 10% of non-Intake Datadog traffic.
 <ul>
-<li><strong>Workload Identity Federation:</strong> I set the model for mapping customer workload identities to Datadog identities, balancing easy onboarding with granular access control. I successfully argued for and drove an architecture with dedicated identity-mapping and token-exchange services, plus updates to existing services to accept delegated tokens alongside legacy credentials.
+<li><strong>Workload Identity Federation:</strong> I defined how customer workload identities map to Datadog identities, balancing easy onboarding with granular access control. I argued for and designed dedicated identity-mapping and token-exchange services, plus updates to existing services to accept delegated tokens alongside legacy credentials.
 </li>
-<li><strong>Custom OAuth Clients:</strong> I architected and deployed a backend service for managing custom OAuth clients. It enabled customers to register clients dynamically, prioritizing easy onboarding for customers with distinct access patterns.
+<li><strong>Custom OAuth Clients:</strong> I architected and released a backend service for managing custom OAuth clients. Customers can register clients dynamically, making onboarding easier for those with distinct access patterns.
 </li>
-<li><strong>PATs and SATs:</strong> I designed a new credential data model and database table, creating a clean break from legacy application keys. I audited internal application-key creation paths and updated them to support the new credentials. I set migration expectations for third-party integrations; nearly all major cloud-provider integrations have migrated to PATs and SATs.
+<li><strong>PATs and SATs:</strong> I designed a new credential model and database table, separate from legacy application keys, and audited and updated internal application-key creation paths. I set migration expectations for third-party integrations; nearly all major cloud-provider integrations have migrated.
 </li>
 </ul>
 </li>
-<li><strong>Class D FedRAMP Compliance and IL5 Authorization</strong> (<em>multi-quarter, company-wide program</em>): I aligned Trust &amp; Safety, Compliance, and Database Platform on a compliance plan, then led three software engineers, a security engineer, and a security analyst through the data-protection changes. I accelerated one-time read handling so raw application key secrets would no longer be stored, and moved other sensitive data into a dedicated encrypted storage system. I encrypted only the sensitive column, accepting a few hundred milliseconds of added latency on reads. Delivered with zero customer downtime, supporting tens of millions of dollars in new business opportunities.
+<li><strong>Class D FedRAMP Compliance and IL5 Authorization</strong> (<em>multi-quarter, company-wide program</em>): I aligned Trust &amp; Safety, Compliance, and Database Platform, then led a five-person engineering and security team. I accelerated one-time read handling to stop storing raw application key secrets and moved other sensitive data into dedicated encrypted storage, encrypting only the sensitive column. I made the case for accepting a few hundred milliseconds of added read latency to meet compliance requirements. The rollout had zero customer downtime and supported tens of millions of dollars in new business opportunities.
 </li>
-<li><strong>Intake audit logging</strong> (<em>multi-quarter, cross-team delivery</em>): I aligned Intake, Identity, and Streaming Platform to answer a focused customer question: whether a workload submitted telemetry in the past 30 days, for which products, and when. I set the aggregation design to reduce billions of requests per second to about one million events per 30-minute window using roughly 512 MB of memory. In a catastrophic service or database outage lasting more than 30 minutes, potential loss remained below 2% of audit records. This design intentionally traded away event-level auditability. The feature met a critical customer need and protected millions of dollars in annual revenue.
+<li><strong>Intake audit logging</strong> (<em>multi-quarter, cross-team delivery</em>): I aligned Intake, Identity, and Streaming Platform on a 30-day workload audit that answers whether a workload submitted telemetry, for which products, and when. I set an in-memory aggregation design that reduced billions of requests per second to about one million audit events per 30-minute window using roughly 512 MB. I calculated that even during a catastrophic service or database outage lasting more than 30 minutes, less than 2% of audit records could be lost. The design gave up event-level auditability while meeting a critical customer need and protecting millions in annual revenue.
 </li>
-<li><strong>AI-assisted engineering practices</strong> (<em>team-level initiative</em>): As our team’s pull-request volume grew nearly 10× over four months, first-human-review time became a bottleneck. I developed a pre-review workflow using agent skills and required each PR to include a validation plan the agent could run, or an explicit manual override when it could not. After adoption, mean time from PR opening to first human review fell from nearly two business days to four hours.
+<li><strong>AI-assisted engineering practices</strong> (<em>team-level initiative</em>): As team PR volume grew nearly 10× in four months, first-human-review time became a bottleneck. I built an agent-skill pre-review workflow requiring a validation plan the agent could run or an explicit manual override. After adoption, mean time from PR opening to first human review fell from nearly two business days to four hours.
 </li>
 <li><strong>Mentor for Junior and Senior Engineers</strong> (<em>ongoing</em>): Selected through a formal application process to mentor in Datadog’s 12-week, cross-team career-growth program. Mentored four engineers later promoted to Senior Software Engineer and one Senior Engineer, coaching mentees on production validation, project proposals, and knowledge sharing.
 </li>
@@ -165,7 +165,7 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 <section class="company"><div class="company-head"><h3>WeWork</h3><span class="meta">New York, NY</span></div>
 <p class="roleline"><strong>Senior Software Engineer</strong> · December 2020 – May 2021</p>
 <ul>
-<li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On-Demand and All-Access products. Fulfilled several thousand orders per month across the globe.
+<li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On-Demand and All-Access products; it fulfilled several thousand orders per month worldwide.
 </li>
 <li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility. Encouraged on-call engineers to fine-tune monitors so we were alerted to issues internally, not by customer complaints.
 </li>
@@ -174,7 +174,7 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 </ul>
 <p><strong>Software Engineer</strong> · January 2017 – November 2020</p>
 <ul>
-<li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue
+<li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue.
 </li>
 <li>Coordinated WeWork’s first synthetics test suite running against production systems, reducing regression detection time from hours to minutes.
 </li>
@@ -183,9 +183,9 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 </ul>
 </section>
 <section class="company"><div class="company-head"><h3>NYU Tandon School of Engineering</h3><span class="meta">Brooklyn, NY</span></div>
-<p class="roleline"><strong>Ph.D. Candidate</strong>  · August 2015 - December 2016</p>
+<p class="roleline"><strong>Ph.D. Candidate</strong> · August 2015 – December 2016</p>
 <ul>
-<li>Pursued and ultimately withdrew from a Ph.D. program specializing in stochastic controls of organic systems
+<li>Began a Ph.D. program specializing in stochastic controls of organic systems
 </li>
 </ul>
 </section>
