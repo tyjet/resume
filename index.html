@@ -3,73 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="David Diner — Senior Software Engineer">
-<title>David Diner — Resume</title>
+<meta name="description" content="Senior Software Engineer operating at Staff-level scope, setting technical direction across teams and modernizing foundational platforms. Experienced in identity, high-scale data infrastructure, regulated environments, and developer productivity.">
+<title>David Diner — Résumé</title>
 <style>
-:root { color-scheme: light; --ink:#111; --muted:#555; --line:#d6d6d6; }
-* { box-sizing:border-box; }
-html { background:#f4f4f4; }
-body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 Georgia, "Times New Roman", serif; }
-main { max-width:900px; margin:40px auto; padding:56px 72px 64px; background:white; }
-header { border-bottom:2px solid #111; padding-bottom:20px; margin-bottom:26px; }
-h1 { font:700 2.5rem/1.05 Arial, sans-serif; letter-spacing:-.04em; margin:0 0 8px; }
-.contact, .eyebrow, .meta { font: .9rem/1.5 Arial, sans-serif; color:var(--muted); }
-.eyebrow { font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#222; margin-top:12px; }
-h2 { font:700 1rem/1.3 Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:30px 0 12px; padding-bottom:7px; border-bottom:1px solid var(--line); }
-h3 { font:700 1.12rem/1.3 Arial,sans-serif; margin:18px 0 2px; }
-.meta { margin:0 0 8px; }
-p { margin:7px 0; }
-ul { padding-left:20px; margin:8px 0 12px; }
-li { margin:0 0 7px; }
-strong { font-weight:700; }
-a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
-.actions { max-width:900px; margin:20px auto 0; padding:0 72px; font:14px Arial,sans-serif; text-align:right; }
-.actions a { display:inline-block; padding:8px 12px; border:1px solid #777; border-radius:3px; text-decoration:none; margin-left:8px; }
-@media (max-width:700px) {
-  main { margin:0; padding:32px 22px; }
-  .actions { padding:14px 22px; text-align:left; }
-  h1 { font-size:2rem; }
+
+:root {
+  color-scheme: light;
+  --paper: #f6f4ef;
+  --card: #fffefa;
+  --ink: #24231f;
+  --muted: #747168;
+  --line: #e8e3d8;
+  --accent: #d87543;
+  --accent-soft: #f8e9dd;
+  --green: #48685a;
+  --shadow: 0 24px 70px rgba(51, 43, 31, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--paper); }
+body {
+  margin: 0; color: var(--ink);
+  background: radial-gradient(ellipse at 50% -20%, #fffdf7 0, var(--paper) 58%);
+  font: 16px/1.65 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration-color: #c9b9a5; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.wrap { width: min(100% - 40px, 980px); margin: 0 auto; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:26px 0; color:var(--muted); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+.wordmark { display:flex; align-items:center; gap:10px; font-weight:750; color:var(--ink); }
+.mark { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:var(--accent); color:white; font:700 .72rem/1 Inter, sans-serif; letter-spacing:0; }
+.availability { display:inline-flex; align-items:center; gap:8px; }
+.availability::before { content:""; width:7px; height:7px; border-radius:50%; background:#76977a; box-shadow:0 0 0 4px #76977a1c; }
+main { padding:36px 0 72px; }
+.hero { position:relative; overflow:hidden; padding:clamp(30px, 6vw, 64px); border:1px solid #eee8dc; border-radius:24px; background:var(--card); box-shadow:var(--shadow); }
+.hero::after { content:""; position:absolute; top:-100px; right:-75px; width:300px; height:300px; border:1px solid #f0dfd1; border-radius:50%; box-shadow:0 0 0 35px #f9f2e9, 0 0 0 70px #fbf7f0; pointer-events:none; }
+.kicker { position:relative; z-index:1; margin:0 0 15px; color:var(--accent); font-size:.75rem; font-weight:750; letter-spacing:.17em; text-transform:uppercase; }
+h1 { position:relative; z-index:1; margin:0; font:500 clamp(3.2rem, 8vw, 6.5rem)/.96 Georgia, "Times New Roman", serif; letter-spacing:-.065em; }
+.role { position:relative; z-index:1; margin:22px 0 0; color:#49463f; font-size:clamp(1rem, 2vw, 1.2rem); font-weight:650; }
+.contact { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:17px; color:var(--muted); font-size:.92rem; }
+.intro { position:relative; z-index:1; max-width:750px; margin:32px 0 0; color:#555249; font:1.12rem/1.8 Georgia, "Times New Roman", serif; }
+.highlights { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:30px; }
+.highlight { padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:#fffdf8; }
+.highlight b { display:block; color:var(--ink); font:500 1.35rem/1.2 Georgia, "Times New Roman", serif; }
+.highlight span { display:block; margin-top:6px; color:var(--muted); font-size:.77rem; line-height:1.45; }
+.section-list { display:grid; gap:12px; margin-top:22px; }
+details.section { overflow:hidden; border:1px solid var(--line); border-radius:17px; background:var(--card); box-shadow:0 7px 24px rgba(51,43,31,.035); }
+details.section > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:21px 25px; cursor:pointer; list-style:none; }
+details.section > summary::-webkit-details-marker { display:none; }
+.summary-label { display:flex; align-items:baseline; gap:13px; }
+.section-title { font:500 1.5rem/1.2 Georgia, "Times New Roman", serif; letter-spacing:-.025em; }
+.section-note { color:var(--muted); font-size:.78rem; }
+.chevron { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; border:1px solid var(--line); border-radius:50%; color:var(--muted); transition:transform .2s ease; }
+details[open].section .chevron { transform:rotate(180deg); }
+.section-body { padding:0 25px 26px; }
+.company { padding:22px 0 8px; border-top:1px solid var(--line); }
+.company:first-child { padding-top:5px; border-top:0; }
+.company-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 18px; margin-bottom:14px; }
+h3 { margin:0; font:600 1.2rem/1.3 Inter, ui-sans-serif, sans-serif; letter-spacing:-.025em; }
+.meta { color:var(--muted); font-size:.83rem; }
+.roleline { margin:4px 0 13px; color:var(--muted); font-size:.9rem; }
+ul { margin:0; padding-left:19px; }
+li { margin:0 0 11px; padding-left:4px; color:#4e4b44; }
+li::marker { color:var(--accent); }
+li strong { color:#2a2924; font-weight:700; }
+.nested { margin-top:14px; padding:15px 17px; border:1px solid var(--line); border-radius:12px; background:#fffdf8; }
+.nested summary { cursor:pointer; color:var(--green); font-weight:700; font-size:.84rem; }
+.nested ul { margin-top:13px; }
+.education-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.edu-card { padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:#fffdf8; }
+.edu-card strong { display:block; font-size:.93rem; }
+.edu-card span { color:var(--muted); font-size:.83rem; }
+.toolkit { display:flex; flex-wrap:wrap; gap:8px; }
+.tag { padding:7px 11px; border:1px solid var(--line); border-radius:999px; background:#fffdf8; color:#555249; font-size:.82rem; }
+footer { display:flex; justify-content:space-between; gap:15px; padding:22px 2px 0; color:var(--muted); font-size:.78rem; }
+@media (max-width:650px) {
+  .wrap { width:min(100% - 24px, 980px); }
+  .topbar { padding:17px 0; }
+  main { padding-top:16px; }
+  .hero { border-radius:18px; }
+  .hero-head { display:block; }
+  .hero-meta { justify-content:flex-start; margin-top:12px; }
+  .hero::after { right:-195px; }
+  .highlights { grid-template-columns:1fr; gap:8px; }
+  .highlight { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .highlight span { max-width:55%; margin:0; text-align:right; }
+  details.section > summary { padding:18px; }
+  .section-body { padding:0 18px 20px; }
+  .summary-label { display:block; }
+  .section-note { display:block; margin-top:3px; }
+  .education-grid { grid-template-columns:1fr; }
+  footer { display:block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { transition:none !important; }
 }
 @media print {
-  @page { size:letter; margin:.58in; }
+  @page { size:letter; margin:.55in; }
   html, body { background:#fff; }
-  main { max-width:none; margin:0; padding:0; }
-  .actions { display:none; }
-  h2 { break-after:avoid; }
-  h3 { break-after:avoid; }
-  li { orphans:2; widows:2; }
+  .wrap { width:100%; }
+  .topbar { padding-top:0; }
+  .hero, details.section { box-shadow:none; break-inside:avoid; }
+  .hero { padding:24px; }
+  .hero::after, .chevron { display:none; }
+  main { padding:0; }
+  details.section:not([open]) > :not(summary) { display:block !important; }
+  details.section { break-inside:auto; }
+  .section-list { gap:8px; }
   a { text-decoration:none; }
 }
+
+.hero-head { position:relative; z-index:1; display:flex; align-items:baseline; justify-content:space-between; gap:12px 24px; }
+.hero-head h1 { font-size:clamp(2.8rem, 4.2vw, 3.5rem); }
+.hero-meta { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:flex-end; gap:6px 18px; }
+.hero-meta .role { margin:0; }
+.hero-meta .contact { margin:0; }
+.section-body p { margin: 8px 0 13px; color:#4e4b44; }
+.section-body h3 { margin:0; }
+code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
+
 </style>
 </head>
 <body>
-<nav class="actions" aria-label="Resume actions">
-<a href="resume.md">Edit Markdown</a>
-<a href="#" onclick="window.print(); return false;">Print / Save PDF</a>
-</nav>
-<main>
-<header>
-<h1>David Diner</h1>
-<div class="contact">New York, NY · <a href="mailto:david.a.diner@gmail.com">david.a.diner@gmail.com</a></div>
-<div class="eyebrow">Senior Software Engineer · Platform Architecture · Distributed Systems · Developer Experience</div>
-</header>
-<p>Senior software engineer with a track record of shaping cross-team technical initiatives, modernizing foundational platform capabilities, and translating complex customer and business needs into durable systems. Experienced across identity and authentication, high-scale data infrastructure, regulated environments, and developer productivity. Known for connecting engineering teams with product and organizational priorities, and driving outcomes through architecture, collaboration, and evidence-based advocacy.</p>
-<h2>Experience</h2>
-<h3>Datadog</h3><p class="meta">Senior Software Engineer · June 2021 – Present · New York, NY</p>
-<ul><li><strong>Modern Authentication Standards — multi-year platform initiative.</strong> Helped shape the architecture and coordinate adoption across multiple engineering teams to replace legacy static credentials with Workload Identity Federation, OAuth, Workload Authorization Grants, and Personal Access Tokens. Deprecated millions of legacy tokens without customer downtime or data loss, spanning the Datadog Agent and CLIs, cloud-provider integrations, and third-party integrations.</li><li><strong>Customer retention.</strong> The authentication modernization addressed critical customer needs and helped prevent several large customers from churning, protecting millions of dollars in annual revenue.</li><li><strong>FedRAMP High compliance.</strong> Partnered with Security, Compliance, and database engineering managers to automate evidence collection and coordinate technical changes required for the audit. This enabled Datadog to meet FedRAMP High requirements and pursue government contracts worth millions of dollars annually.</li><li><strong>Intake audit logging.</strong> Collaborated across Intake, Identity, and Streaming Platform teams on a high-throughput audit logging architecture at the edge of Datadog’s intake services. Used Kafka and Datadog’s Event Platform to reduce raw intake volume to millions of events, giving customers visibility into workload usage and enabling enterprise governance policies.</li><li><strong>AI adoption research.</strong> Designed and conducted a qualitative study interviewing approximately 100 engineers, product managers, and engineering managers about AI use, developer experience, perceived velocity, and quality. Repeated the interviews six months later, analyzed changes and cross-team patterns, and presented findings to director-level leadership. Recommendations adopted included human-feedback requests, automated agentic reviews before human review, and sanctioned AI exploration time.</li><li><strong>Developer productivity.</strong> Advocated for more actionable, timely code review feedback and helped drive a team-wide cultural shift that reduced mean time to review from more than one business day to a few hours.</li><li><strong>Engineering strategy.</strong> Bridge individual contributors and engineering/product management during OKR planning, advocating for engineer priorities and helping ensure team-proposed technical investments are represented in quarterly goals.</li></ul>
-<h3>WeWork</h3><p class="meta">Senior Software Engineer · December 2020 – May 2021</p>
-<ul><li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On Demand and All Access, handling several thousand orders per month.</li><li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility.</li><li>Presented a Price domain design to senior leadership, prompting a working group to apply the recommended model across critical systems.</li><li>Mentored junior engineers through office hours and pair programming, strengthening engineering practices and supporting career progression.</li></ul>
-<p class="meta">Software Engineer · January 2017 – November 2020</p>
-<ul><li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue; also contributed to its UI.</li><li>Coordinated WeWork’s first test suite running against production systems, reducing regression detection time from hours to minutes.</li><li>Led delivery of a standardized-discount sales UI that contributed to a 3% revenue increase; authored technical and product specifications with product leads.</li><li>Built a full-stack locker reservation application selected for investment as a first-class product; contributed to inflation-based member rate adjustments and consolidated enterprise invoicing.</li></ul>
-<h3>New York University Tandon School of Engineering</h3><p class="meta">Ph.D. Candidate · Brooklyn, NY · August 2015 – December 2017</p>
-<ul><li>Authored NSF proposals that secured more than $200,000 for osteoarthritis research and citizen-science projects.</li><li>Implemented a Shannon entropy algorithm in MATLAB to analyze citizen-science data supporting environmental health research on the Gowanus Canal.</li><li>Mentored a FIRST Robotics high school team in foundational engineering concepts.</li></ul>
-<h3>The MathWorks</h3><p class="meta">Application Engineer · Natick, MA · July 2013 – July 2015</p>
-<ul><li>Built a reusable custom date-picker UI component for MATLAB Online and published interfaces connecting ARM Cortex-M boards with MATLAB and Arduino with Simulink.</li><li>Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.</li></ul>
-<h2>Education</h2>
-<ul><li><strong>M.Eng., Electrical and Computer Engineering</strong> — Cornell University, 2013</li>
-<li><strong>B.S., Mechanical Engineering and Computer Science</strong> — Cornell University, 2012</li></ul>
-<h2>Technical Toolkit</h2><p><strong>Languages &amp; frameworks:</strong> Java, Go, Ruby, Rails, JavaScript, React, MATLAB</p><p><strong>Platforms &amp; infrastructure:</strong> Kafka, Kubernetes, Docker, AWS, PostgreSQL, Redis, RabbitMQ</p><p><strong>Observability &amp; quality:</strong> Prometheus, Grafana, CI/CD, JUnit, RSpec, Jest, test-driven development, domain-driven design</p>
-<h2>Patents &amp; Publications</h2><ul><li>D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” <i>Communications and Society</i>, vol. 21, no. 4, pp. 594–611, 2017.</li><li>S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” <i>Frontiers in Ecology</i>, 2018.</li><li>A. Robert, R. Schonfeld, M. Todorvic, D. Diner, S. T. Peng, “Method and system for allocating access to digital media content,” U.S. Patent 8,571,994, 2013.</li></ul>
-</main>
+<div class="wrap">
+  <main>
+    <header class="hero">
+      <div class="hero-head">
+        <h1>David Diner<span style="color:var(--accent)">.</span></h1>
+        <div class="hero-meta"><p class="role">Senior Software Engineer</p><div class="contact">New York, NY · <a href="mailto:david.a.diner@gmail.com">david.a.diner@gmail.com</a></div></div>
+      </div>
+      <p class="intro">Senior Software Engineer operating at Staff-level scope, setting technical direction across teams and modernizing foundational platforms. Experienced in identity, high-scale data infrastructure, regulated environments, and developer productivity.</p>
+      <div class="highlights" aria-label="Selected impact"><div class="highlight"><b>Billions / second</b><span>Incoming requests handled at the intake edge</span></div><div class="highlight"><b>Millions / 30 min</b><span>Audit events aggregated for customer governance</span></div></div>
+    </header>
+    <div class="section-list">
+<details class="section" open>
+<summary><span class="summary-label"><span class="section-title">Experience</span><span class="section-note">Selected cross-team work and impact</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+  <div class="section-body">
+<section class="company"><div class="company-head"><h3>Datadog</h3><span class="meta">New York, NY</span></div>
+<p class="roleline"><strong>Senior Software Engineer</strong> · June 2021 – Present</p>
+<p>At Datadog, I have gravitated toward problems that cross team boundaries and directly affect our customers. My role has often been to set a shared direction, bring the right groups together, and keep complex work moving from architecture through delivery.</p>
+<ul>
+<li><strong>Zero standing secrets</strong> (<em>multi-year, department-wide initiative</em>): I identified the risk of long-lived static access tokens to leadership, receiving buy-in to lead a large scale program with the goal of zero static credentials. I brought together engineering teams across departments to deliver <a href="https://docs.datadoghq.com/account_management/workload_identity_federation/">Workload Identity Federation</a>, <a href="https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog/">OAuth</a>, and <a href="https://docs.datadoghq.com/account_management/personal-access-tokens/">Personal Access Tokens</a>. Today, neither Datadog nor customers need to store sensitive material to access Datadog APIs. To date, nearly ten percent of all traffic to Datadog is authenticated with these modern offerings. This migration was accomplished with zero customer downtime and zero customer data loss.</li>
+<li><strong>FedRAMP High and IL5 compliance</strong> (<em>multi-quarter, company-wide program</em>): I aligned Trust &amp; Safety, Compliance, and Database Platform on a plan to assist Datadog with acquiring Class D FedRAMP Certification and to pursue IL5 authorization. After finalizing the plan, I led a team of three software engineers, a security engineer, and a security analyst through cryptographic changes to sensitive data at rest, with zero customer downtime. This work unlocked tens of millions of dollars in new business opportunities.</li>
+<li><strong>Intake audit logging</strong> (<em>multi-quarter, cross-team delivery</em>): Large customers were asking for a clearer audit trail of workload usage. I brought Intake, Identity, and Streaming Platform engineers together to shape and deliver the service. It handles billions of incoming requests per second and aggregates them into millions of audit events per 30-minute window. The resulting feature met a critical customer need, protecting millions of dollars in annual revenue.</li>
+<li><strong>AI adoption and developer productivity</strong> (<em>single-quarter, cross-team study</em>): I wanted leadership to be more flexible with how engineers work with AI. To do so, I interviewed approximately 100 engineers, product managers, and engineering managers about developer experience and product quality. I performed a qualitiative analysis on the results, creating a list of proposals to share with cross-team leadership. Some of the proposals adopted included human-feedback requests, automated agentic reviews before human review, and sanctioned AI exploration time. Six months later, I condudcted the interviews again to confirm that engineering sentiment had improved with respect to AI usage.</li>
+</ul>
+</section>
+<section class="company"><div class="company-head"><h3>WeWork</h3><span class="meta">New York, NY</span></div>
+<p class="roleline"><strong>Senior Software Engineer</strong> · December 2020 – May 2021</p>
+<ul>
+<li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On-Demand and All-Access products. Fulfilled several thousand orders per month across the globe.</li>
+<li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility. Encouraged on-call engineers to fine tune monitors so we were alerted to issues internally, not by Customer complaints.</li>
+<li>Mentored junior engineers through office hours and pair programming, strengthening engineering practices and supporting career progression.</li>
+</ul>
+<p><strong>Software Engineer</strong> · January 2017 – November 2020</p>
+<ul>
+<li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue</li>
+<li>Coordinated WeWork’s first synthetics test suite running against production systems, reducing regression detection time from hours to minutes.</li>
+<li>Led delivery of a standardized-discount sales UI that contributed to a 3% revenue increase; authored technical and product specifications with product leads.</li>
+<li>Built a full-stack locker reservation application piloted in select WeWork locations; contributed to inflation-based member rate adjustments and consolidated enterprise invoicing.</li>
+</ul>
+</section>
+<section class="company"><div class="company-head"><h3>New York University Tandon School of Engineering</h3><span class="meta">Brooklyn, NY</span></div>
+<p class="roleline"><strong>Ph.D. Candidate</strong> · August 2015 – December 2017</p>
+<ul>
+<li>Authored NSF proposals that secured more than $200,000 for osteoarthritis research and citizen-science projects.</li>
+<li>Implemented a Shannon entropy algorithm in MATLAB to analyze citizen-science data supporting environmental health research on the Gowanus Canal.</li>
+<li>Mentored a FIRST Robotics high school team in foundational engineering concepts.</li>
+</ul>
+</section>
+<section class="company"><div class="company-head"><h3>The MathWorks</h3><span class="meta">Natick, MA</span></div>
+<p class="roleline"><strong>Application Engineer</strong> · July 2013 – July 2015</p>
+<ul>
+<li>Built a reusable custom date-picker UI component for MATLAB Online and published interfaces connecting ARM Cortex-M boards with MATLAB and Arduino with Simulink.</li>
+<li>Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.</li>
+</ul>
+</section>
+  </div>
+</details>
+<details class="section">
+<summary><span class="summary-label"><span class="section-title">Education</span><span class="section-note">Degrees and academic work</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+  <div class="section-body">
+<ul>
+<li><strong>M.Eng., Electrical &amp; Computer Engineering</strong> — Cornell University, 2013</li>
+<li><strong>B.S., Mechanical Engineering and Computer Science</strong> — Cornell University, 2012</li>
+</ul>
+  </div>
+</details>
+<details class="section">
+<summary><span class="summary-label"><span class="section-title">Technical Toolkit</span><span class="section-note">Languages, platforms, and practice</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+  <div class="section-body">
+<ul>
+<li><strong>Coding Agents:</strong> Claude, Astra, Neon</li>
+<li><strong>Languages:</strong> Go, Python, Java, TypeScript, React, Ruby, MATLAB</li>
+<li><strong>Platforms &amp; infrastructure:</strong> Kafka, Kubernetes, Docker, AWS, PostgreSQL, Redis, RabbitMQ</li>
+</ul>
+  </div>
+</details>
+<details class="section">
+<summary><span class="summary-label"><span class="section-title">Patents &amp; Publications</span><span class="section-note">Research and intellectual property</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+  <div class="section-body">
+<ul>
+<li>D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” <em>Communications and Society</em>, vol. 21, no. 4, pp. 594–611, 2017.</li>
+<li>S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” <em>Frontiers in Ecology</em>, 2018.</li>
+<li>A. Robert, R. Schonfeld, M. Todorvic, D. Diner, S. T. Peng, “Method and system for allocating access to digital media content,” U.S. Patent 8,571,994, 2013.</li>
+</ul>
+  </div>
+</details>
+    </div>
+  </main>
+  <footer><span>David Diner · Résumé</span><span>Generated from README.md</span></footer>
+</div>
 </body>
 </html>
