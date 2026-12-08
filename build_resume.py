@@ -52,31 +52,33 @@ def extract_header(markdown: str) -> tuple[str, str, str, str, str, list[str], s
     if title_index is None:
         raise ValueError("README.md needs a top-level # name heading")
     name = lines[title_index][2:].strip()
-    contact_index, contact = nonempty_after(lines, title_index)
-    role_index = next((i for i in range(contact_index + 1, len(lines)) if lines[i].strip().startswith("**")), None)
-    if role_index is None:
-        raise ValueError("README.md needs a bold role/tagline under the contact line")
-    role_line = lines[role_index].strip()
-    role = role_line[2:-2] if role_line.startswith("**") and role_line.endswith("**") else role_line
-    role = role.split(" · ", 1)[0]
-    intro_index = None
-    intro = ""
-    for i in range(role_index + 1, len(lines)):
-        candidate = lines[i].strip()
-        if not candidate or candidate.startswith("[Open web résumé") or candidate.startswith("Generate the page with"):
-            continue
-        if candidate.startswith("## "):
-            break
-        intro_index, intro = i, candidate
-        break
-    if intro_index is None:
-        raise ValueError("README.md needs an introductory paragraph before Experience")
+    first_index, first = nonempty_after(lines, title_index)
+
+    # Current format: role, location, and email share one line.
+    role_match = re.match(r"\*\*(.+?)\*\*(.*)$", first)
+    if role_match:
+        role = role_match.group(1).strip().split(" · ", 1)[0]
+        contact = role_match.group(2).strip().lstrip("· ").strip()
+        if not contact:
+            contact_index, contact = nonempty_after(lines, first_index)
+            intro_index, intro = nonempty_after(lines, contact_index)
+        else:
+            intro_index, intro = nonempty_after(lines, first_index)
+    else:
+        # Older format: contact on one line, followed by a bold role.
+        contact = first
+        role_index = next((i for i in range(first_index + 1, len(lines)) if lines[i].strip().startswith("**")), None)
+        if role_index is None:
+            raise ValueError("README.md needs a bold role line")
+        role_line = lines[role_index].strip()
+        role = role_line[2:-2] if role_line.startswith("**") and role_line.endswith("**") else role_line
+        role = role.split(" · ", 1)[0]
+        intro_index, intro = nonempty_after(lines, role_index)
+
     content = [line for line in lines[intro_index + 1:] if not line.strip().startswith("[Open web résumé") and not line.strip().startswith("Generate the page with")]
     contact_html = inline(contact)
-    location = "New York, NY"
     location_match = re.match(r"([^·]+)", contact)
-    if location_match:
-        location = location_match.group(1).strip()
+    location = location_match.group(1).strip() if location_match else "New York, NY"
     description = re.sub(r"\s+", " ", re.sub(r"[*_`]", "", intro))
     initials = "".join(part[0] for part in name.split() if part)[:2].upper()
     return name, role, intro, contact_html, location, content, description, initials
@@ -94,7 +96,8 @@ def section_html(title: str, body_lines: list[str]) -> str:
            f'<summary><span class="summary-label"><span class="section-title">{inline(title)}</span><span class="section-note">{html.escape(notes.get(title, "Résumé details"))}</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>',
            '  <div class="section-body">']
     paragraph: list[str] = []
-    in_list = False
+    list_indents: list[int] = []
+    item_open: list[bool] = []
     in_company = False
     expect_role = False
 
@@ -107,16 +110,18 @@ def section_html(title: str, body_lines: list[str]) -> str:
             paragraph.clear()
             expect_role = False
 
-    def close_list() -> None:
-        nonlocal in_list
-        if in_list:
+    def close_lists() -> None:
+        while list_indents:
+            if item_open[-1]:
+                out.append("</li>")
             out.append("</ul>")
-            in_list = False
+            list_indents.pop()
+            item_open.pop()
 
     def close_company() -> None:
         nonlocal in_company
         close_paragraph()
-        close_list()
+        close_lists()
         if in_company:
             out.append("</section>")
             in_company = False
@@ -131,23 +136,40 @@ def section_html(title: str, body_lines: list[str]) -> str:
             out.append(f'<section class="company"><div class="company-head"><h3>{company_name}</h3>{location}</div>')
             in_company = True
             expect_role = True
-        elif line.startswith("- "):
+        elif re.match(r"^\s*- ", raw):
             close_paragraph()
-            if not in_list:
+            indent = len(raw) - len(raw.lstrip())
+            if not list_indents:
                 out.append("<ul>")
-                in_list = True
-            out.append(f"<li>{inline(line[2:])}</li>")
+                list_indents.append(indent)
+                item_open.append(False)
+            elif indent > list_indents[-1]:
+                out.append("<ul>")
+                list_indents.append(indent)
+                item_open.append(False)
+            else:
+                while list_indents and indent < list_indents[-1]:
+                    if item_open[-1]: out.append("</li>")
+                    out.append("</ul>")
+                    list_indents.pop(); item_open.pop()
+                if not list_indents:
+                    out.append("<ul>")
+                    list_indents.append(indent); item_open.append(False)
+                elif item_open[-1]:
+                    out.append("</li>")
+            out.append(f"<li>{inline(line[2:])}")
+            item_open[-1] = True
         elif not line:
             close_paragraph()
-            close_list()
+            close_lists()
         elif line.startswith("## "):
             continue
         else:
-            close_list()
+            close_lists()
             paragraph.append(line)
     close_company()
     close_paragraph()
-    close_list()
+    close_lists()
     out.append("  </div>")
     out.append("</details>")
     return "\n".join(out)
@@ -174,11 +196,11 @@ def render_sections(lines: list[str]) -> str:
 
 def highlight_cards(markdown: str) -> str:
     cards = [
-        ("tens of millions of dollars in annual revenue", "Tens of millions", "Annual revenue protected through customer-focused authentication work"),
-        ("billions of incoming requests per second", "Billions / second", "Incoming requests handled at the intake edge"),
-        ("millions of audit events per 30-minute window", "Millions / 30 min", "Audit events aggregated for customer governance"),
+        (("tens of millions of dollars in new business opportunities",), "Tens of millions", "New business opportunities supported through compliance work"),
+        (("billions of requests per second",), "Billions / second", "Intake volume handled at the edge"),
+        (("one million events per 30-minute window",), "~1M / 30 min", "Audit events aggregated for customer governance"),
     ]
-    found = [f'<div class="highlight"><b>{label}</b><span>{caption}</span></div>' for phrase, label, caption in cards if phrase in markdown]
+    found = [f'<div class="highlight"><b>{label}</b><span>{caption}</span></div>' for phrases, label, caption in cards if any(phrase in markdown for phrase in phrases)]
     if not found:
         return ""
     return '<div class="highlights" aria-label="Selected impact">' + "".join(found) + "</div>"

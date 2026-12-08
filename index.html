@@ -133,7 +133,7 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
         <div class="hero-meta"><p class="role">Senior Software Engineer</p><div class="contact">New York, NY · <a href="mailto:david.a.diner@gmail.com">david.a.diner@gmail.com</a></div></div>
       </div>
       <p class="intro">Senior Software Engineer operating at Staff-level scope, setting technical direction across teams and modernizing foundational platforms. Experienced in identity, high-scale data infrastructure, regulated environments, and developer productivity.</p>
-      <div class="highlights" aria-label="Selected impact"><div class="highlight"><b>Billions / second</b><span>Incoming requests handled at the intake edge</span></div><div class="highlight"><b>Millions / 30 min</b><span>Audit events aggregated for customer governance</span></div></div>
+      <div class="highlights" aria-label="Selected impact"><div class="highlight"><b>Tens of millions</b><span>New business opportunities supported through compliance work</span></div><div class="highlight"><b>Billions / second</b><span>Intake volume handled at the edge</span></div><div class="highlight"><b>~1M / 30 min</b><span>Audit events aggregated for customer governance</span></div></div>
     </header>
     <div class="section-list">
 <details class="section" open>
@@ -141,42 +141,61 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
   <div class="section-body">
 <section class="company"><div class="company-head"><h3>Datadog</h3><span class="meta">New York, NY</span></div>
 <p class="roleline"><strong>Senior Software Engineer</strong> · June 2021 – Present</p>
-<p>At Datadog, I have gravitated toward problems that cross team boundaries and directly affect our customers. My role has often been to set a shared direction, bring the right groups together, and keep complex work moving from architecture through delivery.</p>
 <ul>
-<li><strong>Zero standing secrets</strong> (<em>multi-year, department-wide initiative</em>): I identified the risk of long-lived static access tokens to leadership, receiving buy-in to lead a large scale program with the goal of zero static credentials. I brought together engineering teams across departments to deliver <a href="https://docs.datadoghq.com/account_management/workload_identity_federation/">Workload Identity Federation</a>, <a href="https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog/">OAuth</a>, and <a href="https://docs.datadoghq.com/account_management/personal-access-tokens/">Personal Access Tokens</a>. Today, neither Datadog nor customers need to store sensitive material to access Datadog APIs. To date, nearly ten percent of all traffic to Datadog is authenticated with these modern offerings. This migration was accomplished with zero customer downtime and zero customer data loss.</li>
-<li><strong>FedRAMP High and IL5 compliance</strong> (<em>multi-quarter, company-wide program</em>): I aligned Trust &amp; Safety, Compliance, and Database Platform on a plan to assist Datadog with acquiring Class D FedRAMP Certification and to pursue IL5 authorization. After finalizing the plan, I led a team of three software engineers, a security engineer, and a security analyst through cryptographic changes to sensitive data at rest, with zero customer downtime. This work unlocked tens of millions of dollars in new business opportunities.</li>
-<li><strong>Intake audit logging</strong> (<em>multi-quarter, cross-team delivery</em>): Large customers were asking for a clearer audit trail of workload usage. I brought Intake, Identity, and Streaming Platform engineers together to shape and deliver the service. It handles billions of incoming requests per second and aggregates them into millions of audit events per 30-minute window. The resulting feature met a critical customer need, protecting millions of dollars in annual revenue.</li>
-<li><strong>AI adoption and developer productivity</strong> (<em>single-quarter, cross-team study</em>): I wanted leadership to be more flexible with how engineers work with AI. To do so, I interviewed approximately 100 engineers, product managers, and engineering managers about developer experience and product quality. I performed a qualitiative analysis on the results, creating a list of proposals to share with cross-team leadership. Some of the proposals adopted included human-feedback requests, automated agentic reviews before human review, and sanctioned AI exploration time. Six months later, I condudcted the interviews again to confirm that engineering sentiment had improved with respect to AI usage.</li>
+<li><strong>Zero standing secrets</strong> (<em>multi-year, department-wide initiative</em>): I identified the risk of long-lived credentials, secured leadership backing, and set cross-team direction for making sensitive material unnecessary for Datadog API access. I drove delivery of Workload Identity Federation, Custom OAuth Clients, and Personal Access Tokens (PATs) and Service Account Tokens (SATs). Self-serve onboarding enabled migration with zero customer downtime and zero data loss; the new methods now authenticate 10% of non-Intake Datadog traffic.
+<ul>
+<li><strong>Workload Identity Federation:</strong> I set the model for mapping customer workload identities to Datadog identities, balancing easy onboarding with granular access control. I successfully argued for and drove an architecture with dedicated identity-mapping and token-exchange services, plus updates to existing services to accept delegated tokens alongside legacy credentials.
+</li>
+<li><strong>Custom OAuth Clients:</strong> I architected and deployed a backend service for managing custom OAuth clients. It enabled customers to register clients dynamically, prioritizing easy onboarding for customers with distinct access patterns.
+</li>
+<li><strong>PATs and SATs:</strong> I designed a new credential data model and database table, creating a clean break from legacy application keys. I audited internal application-key creation paths and updated them to support the new credentials. I set migration expectations for third-party integrations; nearly all major cloud-provider integrations have migrated to PATs and SATs.
+</li>
+</ul>
+</li>
+<li><strong>Class D FedRAMP Compliance and IL5 Authorization</strong> (<em>multi-quarter, company-wide program</em>): I aligned Trust &amp; Safety, Compliance, and Database Platform on a compliance plan, then led three software engineers, a security engineer, and a security analyst through the data-protection changes. I accelerated one-time read handling so raw application key secrets would no longer be stored, and moved other sensitive data into a dedicated encrypted storage system. I encrypted only the sensitive column, accepting a few hundred milliseconds of added latency on reads. Delivered with zero customer downtime, supporting tens of millions of dollars in new business opportunities.
+</li>
+<li><strong>Intake audit logging</strong> (<em>multi-quarter, cross-team delivery</em>): I aligned Intake, Identity, and Streaming Platform to answer a focused customer question: whether a workload submitted telemetry in the past 30 days, for which products, and when. I set the aggregation design to reduce billions of requests per second to about one million events per 30-minute window using roughly 512 MB of memory. In a catastrophic service or database outage lasting more than 30 minutes, potential loss remained below 2% of audit records. This design intentionally traded away event-level auditability. The feature met a critical customer need and protected millions of dollars in annual revenue.
+</li>
+<li><strong>AI-assisted engineering practices</strong> (<em>team-level initiative</em>): As our team’s pull-request volume grew nearly 10× over four months, first-human-review time became a bottleneck. I developed a pre-review workflow using agent skills and required each PR to include a validation plan the agent could run, or an explicit manual override when it could not. After adoption, mean time from PR opening to first human review fell from nearly two business days to four hours.
+</li>
+<li><strong>Mentor for Junior and Senior Engineers</strong> (<em>ongoing</em>): Selected through a formal application process to mentor in Datadog’s 12-week, cross-team career-growth program. Mentored four engineers later promoted to Senior Software Engineer and one Senior Engineer, coaching mentees on production validation, project proposals, and knowledge sharing.
+</li>
 </ul>
 </section>
 <section class="company"><div class="company-head"><h3>WeWork</h3><span class="meta">New York, NY</span></div>
 <p class="roleline"><strong>Senior Software Engineer</strong> · December 2020 – May 2021</p>
 <ul>
-<li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On-Demand and All-Access products. Fulfilled several thousand orders per month across the globe.</li>
-<li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility. Encouraged on-call engineers to fine tune monitors so we were alerted to issues internally, not by Customer complaints.</li>
-<li>Mentored junior engineers through office hours and pair programming, strengthening engineering practices and supporting career progression.</li>
+<li>Coordinated with member-facing stakeholders to build an order-fulfillment service critical to On-Demand and All-Access products. Fulfilled several thousand orders per month across the globe.
+</li>
+<li>Introduced Prometheus metrics and Grafana dashboards for at-a-glance service health and performance visibility. Encouraged on-call engineers to fine-tune monitors so we were alerted to issues internally, not by customer complaints.
+</li>
+<li>Mentored junior engineers through office hours and pair programming, strengthening engineering practices and supporting career progression.
+</li>
 </ul>
 <p><strong>Software Engineer</strong> · January 2017 – November 2020</p>
 <ul>
-<li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue</li>
-<li>Coordinated WeWork’s first synthetics test suite running against production systems, reducing regression detection time from hours to minutes.</li>
-<li>Led delivery of a standardized-discount sales UI that contributed to a 3% revenue increase; authored technical and product specifications with product leads.</li>
-<li>Built a full-stack locker reservation application piloted in select WeWork locations; contributed to inflation-based member rate adjustments and consolidated enterprise invoicing.</li>
+<li>Led two engineers in building an Inventory Search service from scratch, improving sales efficiency and generating several hundred thousand dollars in additional revenue
+</li>
+<li>Coordinated WeWork’s first synthetics test suite running against production systems, reducing regression detection time from hours to minutes.
+</li>
+<li>Led delivery of a standardized-discount sales UI that contributed to a 3% revenue increase; authored technical and product specifications with product leads.
+</li>
 </ul>
 </section>
-<section class="company"><div class="company-head"><h3>New York University Tandon School of Engineering</h3><span class="meta">Brooklyn, NY</span></div>
-<p class="roleline"><strong>Ph.D. Candidate</strong> · August 2015 – December 2017</p>
+<section class="company"><div class="company-head"><h3>NYU Tandon School of Engineering</h3><span class="meta">Brooklyn, NY</span></div>
+<p class="roleline"><strong>Ph.D. Candidate</strong>  · August 2015 - December 2016</p>
 <ul>
-<li>Authored NSF proposals that secured more than $200,000 for osteoarthritis research and citizen-science projects.</li>
-<li>Implemented a Shannon entropy algorithm in MATLAB to analyze citizen-science data supporting environmental health research on the Gowanus Canal.</li>
-<li>Mentored a FIRST Robotics high school team in foundational engineering concepts.</li>
+<li>Pursued and ultimately withdrew from a Ph.D. program specializing in stochastic controls of organic systems
+</li>
 </ul>
 </section>
 <section class="company"><div class="company-head"><h3>The MathWorks</h3><span class="meta">Natick, MA</span></div>
 <p class="roleline"><strong>Application Engineer</strong> · July 2013 – July 2015</p>
 <ul>
-<li>Built a reusable custom date-picker UI component for MATLAB Online and published interfaces connecting ARM Cortex-M boards with MATLAB and Arduino with Simulink.</li>
-<li>Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.</li>
+<li>Built a reusable custom date-picker UI component for MATLAB Online and published interfaces connecting ARM Cortex-M boards with MATLAB and Arduino with Simulink.
+</li>
+<li>Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.
+</li>
 </ul>
 </section>
   </div>
@@ -185,18 +204,10 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 <summary><span class="summary-label"><span class="section-title">Education</span><span class="section-note">Degrees and academic work</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
   <div class="section-body">
 <ul>
-<li><strong>M.Eng., Electrical &amp; Computer Engineering</strong> — Cornell University, 2013</li>
-<li><strong>B.S., Mechanical Engineering and Computer Science</strong> — Cornell University, 2012</li>
-</ul>
-  </div>
-</details>
-<details class="section">
-<summary><span class="summary-label"><span class="section-title">Technical Toolkit</span><span class="section-note">Languages, platforms, and practice</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-  <div class="section-body">
-<ul>
-<li><strong>Coding Agents:</strong> Claude, Astra, Neon</li>
-<li><strong>Languages:</strong> Go, Python, Java, TypeScript, React, Ruby, MATLAB</li>
-<li><strong>Platforms &amp; infrastructure:</strong> Kafka, Kubernetes, Docker, AWS, PostgreSQL, Redis, RabbitMQ</li>
+<li><strong>M.Eng., Electrical &amp; Computer Engineering</strong> — Cornell University, 2013
+</li>
+<li><strong>B.S., Mechanical Engineering and Computer Science</strong> — Cornell University, 2012
+</li>
 </ul>
   </div>
 </details>
@@ -204,9 +215,12 @@ code { padding:2px 5px; border-radius:5px; background:#f3eee5; font-size:.9em; }
 <summary><span class="summary-label"><span class="section-title">Patents &amp; Publications</span><span class="section-note">Research and intellectual property</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
   <div class="section-body">
 <ul>
-<li>D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” <em>Communications and Society</em>, vol. 21, no. 4, pp. 594–611, 2017.</li>
-<li>S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” <em>Frontiers in Ecology</em>, 2018.</li>
-<li>A. Robert, R. Schonfeld, M. Todorvic, D. Diner, S. T. Peng, “Method and system for allocating access to digital media content,” U.S. Patent 8,571,994, 2013.</li>
+<li>D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” <em>Communications and Society</em>, vol. 21, no. 4, pp. 594–611, 2017.
+</li>
+<li>S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” <em>Frontiers in Ecology</em>, 2018.
+</li>
+<li>A. Robert, R. Schonfeld, M. Todorvic, D. Diner, S. T. Peng, “Method and system for allocating access to digital media content,” U.S. Patent 8,571,994, 2013.
+</li>
 </ul>
   </div>
 </details>
