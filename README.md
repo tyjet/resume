@@ -2,9 +2,10 @@
 
 **Senior Software Engineer** · New York, NY · [david.a.diner@gmail.com](mailto:david.a.diner@gmail.com)
 
-Senior Software Engineer operating at Staff-level scope, setting technical direction across teams and modernizing foundational platforms. Experienced in identity, high-scale data infrastructure, regulated environments, and developer productivity.
+Senior Software Engineer operating at Staff-level scope, setting technical direction across teams with a focus on problems directly affecting our customers. Experienced in identity, high-scale mission critical architecture, regulated environments, and developer productivity.
 
 ## Experience
+---
 ### Datadog · New York, NY
 **Senior Software Engineer** · June 2021 – Present
 - **Zero standing secrets** (_multi-year, department-wide initiative_): I identified the risk of long-lived credentials, secured leadership backing, and set cross-team direction to make static credentials unnecessary for Datadog API access. I made self-serve onboarding available and completed the migration with zero customer downtime or data loss. Modern authentication credentials now account for 10% of non-Intake Datadog traffic.
@@ -41,10 +42,12 @@ Senior Software Engineer operating at Staff-level scope, setting technical direc
 - Organized a department-wide bug bash ahead of a major MATLAB release, identifying more than 100 defects for resolution before release.
 
 ## Education
+---
 - **M.Eng., Electrical & Computer Engineering** — Cornell University, 2013
 - **B.S., Mechanical Engineering and Computer Science** — Cornell University, 2012
 
-## Patents & Publications
+## Selected Patents & Publications
+---
 
 - D. Diner, S. Nakayama, O. Nov, M. Porfiri, “Social signals as design interventions for enhancing citizen science contributions,” *Communications and Society*, vol. 21, no. 4, pp. 594–611, 2017.
 - S. Nakayama, D. Diner, J. G. Holland, G. Bloch, M. Porfiri, O. Nov, “The influence of social information and self-expertise on emergent task allocation in virtual groups,” *Frontiers in Ecology*, 2018.
